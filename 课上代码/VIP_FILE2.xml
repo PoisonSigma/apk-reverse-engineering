@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="is_vip">是1234</string>
+    <string name="IS_VIP_TAG123456">是vip会员</string>
+    <boolean name="IS_VIP_TAG" value="true" />
+</map>

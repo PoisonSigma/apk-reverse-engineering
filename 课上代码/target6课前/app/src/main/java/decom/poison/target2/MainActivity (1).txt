@@ -1,0 +1,73 @@
+package decom.poison.target2
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import decom.poison.target2.databinding.ActivityMainBinding
+
+class MainActivity2 : AppCompatActivity() {
+    // ActivityMainBinding 是 ViewBinding 根据 activity_main.xml 自动生成的绑定类
+    private lateinit var binding: ActivityMainBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        // ===== 靶子逻辑从这里开始 =====
+        // 花括号里只写一行"调用具名方法"，不要把逻辑直接写在 { } 里。
+        // 原因：写在 { } 里的代码，编译后会变成 onCreate$lambda$0 这种看不懂的名字；
+        //      拆成 onPremiumClick() 这种具名方法，学员在 jadx / smali 里一眼就能找到。
+        binding.btnPremium.setOnClickListener { onPremiumClick() }
+        binding.btnBuy.setOnClickListener { onBuyClick() }
+
+        // 打开 App 时，刷新顶部"身份状态"文字
+        refreshStatus()
+    }
+
+    // 【故意留的弱点 ①】VIP 只是本地 SharedPreferences 里的一个布尔值
+    // 全 App 都靠这一个方法判断 —— 改掉它的返回值 = 全局解锁
+    // SharedPreferences 直译：共享偏好设置，本质是 App 私有目录下的一个 xml 文件
+    // 文件位置：/data/data/decom.poison.target2/shared_prefs/vip_prefs.xml
+    private fun isVip(): Boolean {
+        val prefs = getSharedPreferences("vip_prefs", MODE_PRIVATE)
+        return prefs.getBoolean("is_vip", false)   // 读不到时默认 false = 免费用户
+    }
+
+    // 【故意留的弱点 ②】能不能进 VIP 专区，只靠这一个 if
+    // 改掉这个 if 的跳转 = 只解锁"进专区"这一处（局部解锁）
+    private fun onPremiumClick() {
+        if (isVip()) {
+            // Intent 直译：意图。"我想从这个页面去 PremiumActivity"
+            startActivity(Intent(this, PremiumActivity::class.java))
+        } else {
+            // 这句提示文字就是逆向的"线索"：jadx 里全局搜"仅限VIP"就能定位到这里
+            Toast.makeText(this, "该功能仅限VIP会员", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // 靶子不接支付，正常途径永远变不成 VIP
+    private fun onBuyClick() {
+        Toast.makeText(this, "演示靶子，不接入支付", Toast.LENGTH_SHORT).show()
+    }
+
+    // 顶部身份文字，同样调用 isVip()
+    // tvVip 定义在 ActivityMainBinding 里，对应 XML 里 id="@+id/tvVip" 的 TextView
+    private fun refreshStatus() {
+        if (isVip()) {
+            binding.tvVip.text = "当前身份：VIP会员"
+        } else {
+            binding.tvVip.text = "当前身份：免费用户"
+        }
+    }
+}

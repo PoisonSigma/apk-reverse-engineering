@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="IS_VIP_TAG" value="true" />
+    <boolean name="IS_VIP_TAG2" value="true" />
+    <boolean name="IS_VIP_TAG3" value="true" />
+</map>
