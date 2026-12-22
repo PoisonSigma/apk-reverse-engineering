@@ -1,0 +1,24 @@
+{
+  "decom.poison.target2.MainActivity": [
+    {
+      "cls": "decom.poison.target2.MainActivity",
+      "mth": "isVip()Z",
+      "codeOffset": 36
+    },
+    {
+      "cls": "decom.poison.target2.MainActivity",
+      "mth": "isVip()Z",
+      "codeOffset": 4
+    },
+    {
+      "cls": "decom.poison.target2.MainActivity",
+      "mth": "isVip()Z",
+      "codeOffset": 0
+    },
+    {
+      "cls": "decom.poison.target2.MainActivity",
+      "mth": "isVip()Z",
+      "codeOffset": 1
+    }
+  ]
+}

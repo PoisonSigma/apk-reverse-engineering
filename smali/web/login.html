@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · Smali Playground</title><link rel="stylesheet" href="/style.css"></head>
+<body><section class="login" id="gate">
+<div class="loginbox"><div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="#006e60" stroke="none"/><path d="m11 14 8 8-8 8M22 30h11" stroke="white" stroke-width="3"/><circle cx="31" cy="13" r="3" fill="#7decbe" stroke="none"/></svg><div><h1>Smali Playground</h1><span>Poison 老师 · 安卓 APK 安全课程</span></div></div>
+<h2>登录课堂</h2><p class="muted">使用老师开通的账号，开始本地练习。</p>
+<form id="login" method="post" action="/">
+<label>用户名<input id="name" autocomplete="username" required maxlength="48" placeholder="输入用户名"></label>
+<label>密码<input id="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="输入密码"></label>
+<p class="danger" role="alert" id="warning"></p><button class="primary" type="submit">登录</button>
+</form><p class="small">语法检查和模拟运行都在本机完成。为管理账号，课堂记录最近 30 天的登录时间、IP、浏览器信息、随机设备标识和并发情况。</p><p class="small" id="site"></p>
+</div></section><script src="/common.js"></script><script src="/login.js"></script></body></html>

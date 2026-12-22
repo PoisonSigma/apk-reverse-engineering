@@ -1,0 +1,25 @@
+[Unit]
+Description=Smali Playground classroom accounts
+After=network.target
+
+[Service]
+Type=simple
+User=smaliclass
+Group=smaliclass
+WorkingDirectory=/opt/smali-playground
+ExecStart=/usr/bin/node /opt/smali-playground/server.mjs
+Environment=PUBLIC_ORIGIN=https://class.example.com
+Environment=PORT=8787
+Environment=DATA_DIR=/var/lib/smali-playground
+StateDirectory=smali-playground
+StateDirectoryMode=0700
+UMask=0077
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

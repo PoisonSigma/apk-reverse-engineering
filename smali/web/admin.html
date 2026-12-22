@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学员管理 · Smali Playground</title><link rel="stylesheet" href="/style.css"></head><body class="admin">
+<header><div class="wrap between"><div class="brand"><h1>Smali Playground</h1><strong>学员管理</strong></div><div class="row"><span id="user"></span><a href="/">返回课堂</a><button id="logout">退出</button></div></div></header>
+<main class="wrap">
+<section class="panel"><form class="row" id="create"><label>新学员用户名<input id="student" required minlength="2" maxlength="48" autocomplete="off" placeholder="例如 student01"></label><label>有效至当天（UTC，留空长期）<input type="date" id="until"></label><button class="primary">开通账号</button></form>
+<p id="notice" role="status"></p>
+<div class="between"><h2>学员账号</h2><button id="refresh" class="secondary">刷新</button></div>
+<div class="scroller"><table><thead><tr><th>用户名</th><th>状态</th><th>有效至</th><th>近两分钟</th><th>操作</th></tr></thead><tbody id="people"></tbody></table></div></section>
+<section class="panel"><h2>在线会话</h2><p class="small">只统计近 120 秒有活动的会话。设备标识代表一个浏览器配置，网络切换、隐私窗口和清除数据都可能影响判断。</p>
+<div class="scroller"><table><thead><tr><th>学员</th><th>最近活动</th><th>IP</th><th>设备标识</th><th>系统 / 浏览器</th></tr></thead><tbody id="live"></tbody></table></div></section>
+<section class="panel"><div class="between"><h2>登录与并发记录</h2><select id="filter" aria-label="按学员筛选"><option value="">所有学员</option></select></div><p class="small">保留最近 30 天，展示最新 250 条。时间按本机时区显示。多设备、多 IP 仅供核对。</p>
+<div class="scroller"><table><thead><tr><th>学员</th><th>时间</th><th>事件</th><th>同时在线</th><th>IP</th><th>设备标识</th><th>系统 / 浏览器</th></tr></thead><tbody id="events"></tbody></table></div></section>
+</main><dialog id="secret"><h2 id="who"></h2><p>随机密码只显示这一次，请通过私密渠道交给本人。</p><code id="generated"></code><button class="primary" id="done">已保存，关闭</button></dialog>
+<script src="/common.js"></script><script src="/admin.js"></script></body></html>

@@ -1,0 +1,23 @@
+// 本地试课。账号和数据库与生产配置分开，仅供本机预览。
+import {resolve} from 'node:path';
+import {mkdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const here=fileURLToPath(new URL('.',import.meta.url));
+process.chdir(here);
+const dir=resolve('.local-demo');
+mkdirSync(dir,{recursive:true,mode:0o700});
+process.env.DATA_DIR=dir;
+process.env.PORT='18788';
+delete process.env.PUBLIC_ORIGIN;
+const {issue,user}=await import('./accounts.mjs');
+const demo=async(name,role)=>issue(name,role,user(name)?'reset':'create');
+const teacher=await demo('demo_teacher','admin');
+const student=await demo('demo_student','student');
+execFileSync(process.execPath,[resolve('build.mjs'),'http://127.0.0.1:18788'],{cwd:dir});
+await import('./server.mjs');
+console.log('仅限本机演示。请在浏览器打开 http://127.0.0.1:18788');
+console.log('教师账号',teacher.name,'  密码',teacher.password);
+console.log('学员账号',student.name,'  密码',student.password);
+console.log('本机学员单文件',resolve(dir,'Smali-Playground.html'));
+console.log('重启后两个演示密码都会更换。按 Ctrl+C 停止演示。');

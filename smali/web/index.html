@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smali Playground · Poison 老师的安卓课堂</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap between">
+  <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="#006e60" stroke="none"/><path d="m11 14 8 8-8 8M22 30h11" stroke="white" stroke-width="3"/><circle cx="31" cy="13" r="3" fill="#7decbe" stroke="none"/></svg>
+    <div><h1>Smali Playground</h1><span>Poison 老师 · 安卓 APK 安全课程</span></div></div>
+  <div class="row topactions"><span class="local" id="user"></span><a id="manage" href="/admin" hidden>学员管理</a><button id="logout">退出</button>
+  <button id="help"><span class="ico" data-icon="book"></span><span>指令速查</span></button>
+  <button class="secondary" id="big" aria-pressed="false"><span class="ico" data-icon="screen"></span><span id="bigText">投影<span class="long">模式</span></span></button></div>
+</div></header>
+<main class="wrap">
+<nav id="lessons" aria-label="练习示例"></nav>
+<div id="caption"><span class="ico" data-icon="bulb"></span><span id="question"></span></div>
+<div class="layout">
+<section class="panel editor" aria-label="Smali 编辑器">
+  <div class="between editorbar"><div class="row filename"><span class="ico" data-icon="code"></span><span id="signature" class="mono"></span></div>
+  <div class="row"><button id="original" title="恢复当前示例的初始代码和参数"><span class="ico" data-icon="undo"></span>还原示例</button>
+  <button id="download" title="保存练习文本（仅方法或代码片段）"><span class="ico" data-icon="save"></span>保存</button></div></div>
+  <div class="codebox"><div id="paint" aria-hidden="true"></div><div id="nums" aria-hidden="true"></div>
+  <textarea id="source" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" aria-label="可编辑的 Smali 代码" aria-describedby="question"></textarea></div>
+  <div class="actions between"><div class="row">
+    <button class="primary" id="run" title="运行到结束（Ctrl 或 Command + Enter）"><span class="ico" data-icon="play"></span>运行</button>
+    <button class="secondary" id="step" title="从头或当前位置执行一条指令（F8）"><span class="ico" data-icon="step"></span>单步</button>
+    <button id="back" title="回到上一条指令"><span class="ico" data-icon="back"></span>后退</button>
+    <button id="restart" aria-label="回到方法入口" title="回到方法入口"><span class="ico" data-icon="restart"></span></button>
+  </div><label class="toggle"><input type="checkbox" id="auto" checked>实时运行</label></div>
+</section>
+<section class="panel result" aria-label="模拟结果">
+  <div class="sectionhead between"><h2>执行结果</h2><span id="status" class="status"></span></div>
+  <div class="row" id="inputs" hidden></div>
+  <div aria-live="polite" id="report">
+    <div class="output" id="output"><div class="between"><strong id="value"></strong><span id="type" class="type"></span></div><div id="detail"></div></div>
+    <div class="issue" id="issue" hidden><h3 id="problem"></h3><p id="reason"></p><code id="fixText"></code>
+      <div class="row"><button id="locate">定位代码</button><button id="fix" hidden>应用修正</button></div>
+    </div>
+  </div>
+  <div class="between" id="regtitle"><h2>虚拟寄存器</h2><span class="small" id="regcount"></span></div>
+  <div class="scroller" id="regScroll"><table aria-label="虚拟寄存器的内容"><thead><tr><th>编号 / 别名</th><th>当前值</th><th>十六进制</th></tr></thead><tbody id="regs"></tbody></table><div class="note" id="noregs" hidden></div></div>
+  <div class="hint small" id="hint"></div>
+</section>
+</div>
+<div class="layout bottom">
+<section class="panel" id="tracePanel">
+  <div class="between tracebar"><div class="tabs"><button id="dex" aria-pressed="true">DEX 字节</button><button id="trace" aria-pressed="false">执行轨迹</button></div><span class="small" id="traceLabel">点击指令查看讲解</span></div>
+  <div class="scroller" id="traceScroll"><table><thead id="head"></thead><tbody id="list"></tbody></table><div class="note" id="emptyList" hidden></div></div>
+</section>
+<section class="panel" id="explain">
+  <div id="topic" class="small"><span class="ico" data-icon="book"></span><span id="lessonTitle">语法讲解</span></div>
+  <h2 id="why"></h2><p id="how"></p><code id="syntax" class="sample"></code><p id="purpose"></p><button id="try"></button>
+</section>
+</div>
+<footer class="between"><span>课堂模拟器 · 仅支持部分 Smali 指令 · 本机执行，练习代码不会上传</span><a href="https://source.android.com/docs/core/runtime/dalvik-bytecode?hl=zh-cn" target="_blank" rel="noopener noreferrer">Android 指令规范 ↗</a></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="between sectionhead"><h2 id="guideTitle">指令速查与课堂用法</h2><button id="close" class="secondary">关闭</button></div>
+  <div class="guidebody">
+  <h3>先预测，再单步验证</h3><p>点击编辑器中的一行查看语法讲解。关掉「实时运行」，先猜返回值，按 F8 单步，或按 Ctrl / ⌘ + Enter 运行到底。用「后退」回看上一步。运行结束后再点「单步」会从第一条指令重新开始。</p>
+  <h3>方法和寄存器</h3><p><code>.method public static add(II)I</code> 接收两个整数，返回一个整数。<code>I</code> 表示 int，<code>Z</code> 表示 boolean，<code>V</code> 表示无返回值。<code>.end method</code> 标记方法结束，不会代替返回指令。</p>
+  <p><code>.locals N</code> 只统计局部寄存器，<code>.registers N</code> 统计总数，两者选一个。参数占最后几个槽位。实例方法的 <code>p0</code> 是 this，静态方法的 <code>p0</code> 是首个参数。p 和 v 可以给同一个槽位命名。</p>
+  <h3>常量、运算与跳转</h3>
+  <p><code>const/4 v0, 0x1</code> 将常量写入 v0。/4 可写 −8 到 7，/16 可写 −32768 到 32767。<code>add-int v2, v0, v1</code> 把和写进 v2。<code>if-eqz v2, :zero</code> 在值为 0 时跳转到标签。每行一条指令，# 开始注释。</p>
+  <h3>为什么不能写 return 0x01？</h3>
+  <p>DEX 规定 <code>return</code> 的格式为 11x。操作码 0F 后面只有一个 8 位寄存器编号，不能改作立即数。若想让两种写法共存，指令集可另设一个操作码来返回常量，但 DEX 没有定义它。<code>0F 01</code> 已经表示读取 v1。常量要先用 const 系列载入。如果值已在参数或计算结果里，就直接返回该寄存器。不同指令集可以作出不同设计。</p>
+  <h3>支持范围</h3><p>可编辑单个方法，也可输入裸指令片段。片段默认有 4 个局部寄存器，按整数演示。支持 I、Z 参数与 I、Z、V 返回类型。最多 32 个寄存器、400 行、16,000 字符和 5,000 步。只检查本子集的语法与运行路径。未模拟方法调用、对象、Android API、完整 DEX 校验或 ART。</p>
+  <details><summary id="opcount"></summary><div id="allOps"></div></details>
+  <h3>练习保存</h3><p>切换示例时保留各自的编辑内容。练习内容只在浏览器内存中。刷新或关闭前，请用「保存」下载当前方法文本。保存的片段不含类定义，不能单独打包成应用。</p>
+  <p><a href="https://source.android.com/docs/core/runtime/instruction-formats?hl=zh-cn" target="_blank" rel="noopener noreferrer">Android DEX 指令格式 ↗</a></p>
+  </div>
+</dialog>
+<script src="/common.js"></script><script src="/engine.js"></script><script src="/lab.js"></script></body></html>

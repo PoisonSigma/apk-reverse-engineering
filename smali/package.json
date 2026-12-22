@@ -1,0 +1,8 @@
+{
+  "name": "smali-playground",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Smali 课堂练习 · 本机执行与付费学员登录",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node server.mjs", "test": "node --test test/*.test.mjs" }
+}

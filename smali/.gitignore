@@ -1,0 +1,9 @@
+*.db
+*.db-wal
+*.db-shm
+.env
+.DS_Store
+node_modules/
+Smali-Playground.html
+*.log
+.local*/
