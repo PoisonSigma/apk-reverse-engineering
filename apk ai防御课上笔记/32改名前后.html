@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代码混淆入门 · 猜猜 a() 的用途</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#163044;background:#f2f6f7;font:17px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:980px;width:94%;margin:4vh auto}
+h1,p,pre{margin:0}h1{font-size:clamp(23px,3vw,32px);letter-spacing:-.03em}
+small{color:#506774}
+header,.row{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header{justify-content:space-between}
+button{font:inherit;color:inherit;background:white;border:1px solid #abc0c8;min-height:44px;padding:6px 16px;border-radius:9px;cursor:pointer}
+button[aria-pressed=true],#enter{background:#00614f;color:white;border-color:#00614f;font-weight:600}
+button:focus-visible,summary:focus-visible{outline:3px solid #dc8417;outline-offset:2px}
+pre{background:#142a39;color:#f6fbff;padding:18px 22px;border-radius:13px;font:normal clamp(15px,1.8vw,21px)/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{font-weight:600;color:#102534;background:#99efd4;border-radius:4px;padding:0 2px}
+#buttonCode{margin:18px 0 5px}
+summary{cursor:pointer;padding:10px 0;color:#005c50;font-weight:600}
+section{background:white;padding:18px 22px;border-radius:13px;margin-top:14px;border:1px solid #d7e1e6}
+#enter{margin-left:auto}
+#result{border-top:1px solid #d7e1e6;margin-top:14px;padding-top:14px;font-weight:500}
+footer{margin-top:10px;color:#506774;font-size:14px}
+@media(max-width:620px){main{margin:14px auto}pre{padding:12px;font-size:14px}section{padding:12px}button{font-size:15px;padding:6px 10px}#enter{margin-left:0}body{font-size:16px}}
+</style>
+<main>
+<header><div><small>安卓 APK 安全课　/　改名混淆</small><h1>点一次按钮，为什么判断两次？</h1></div>
+<div class="row" role="group" aria-label="代码版本"><button id="after">改名后</button><button id="before">改名前</button></div></header>
+<pre id="buttonCode"></pre>
+<details id="more"><summary>看会员判断</summary><pre id="checkCode"></pre></details>
+<section>
+<div class="row" role="group" aria-label="选择本地会员标记">
+<span>本地会员标记</span><button id="no">false</button><button id="yes">true</button>
+<button id="enter">进入vip专区</button>
+</div>
+<p id="result" aria-live="polite"></p>
+</section>
+<footer>课堂模拟　·　高亮处是本次改动的函数名。两种写法读取同一个本地标记。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const source=`private fun isVip(): Boolean {
+    val prefs = getSharedPreferences(VIP_FILE_NAME, MODE_PRIVATE)
+    return prefs.getBoolean(IS_VIP_TAG, false)
+}
+
+private fun onClickBtnPremium() {
+    val msg = if (isVip()) "是vip" else "不是vip"
+    Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+    if (isVip()) {
+        startActivity(Intent(this, VIP::class.java))
+    }
+}`;
+let renamed=true, vip=false;
+function show(){
+  const method=renamed?'a':'isVip';
+  const click=renamed?'b':'onClickBtnPremium';
+  const [checkCode,buttonCode]=source.replaceAll('isVip()', '<mark>'+method+'()</mark>')
+    .replaceAll('onClickBtnPremium()', '<mark>'+click+'()</mark>').split('\n\n');
+  el('checkCode').innerHTML=checkCode;
+  el('buttonCode').innerHTML=buttonCode;
+  for (const [id,on] of Object.entries({after:renamed,before:!renamed,no:!vip,yes:vip})){
+    el(id).setAttribute('aria-pressed',String(on));
+  }
+  el('result').textContent='先猜一猜，点击后会显示什么？会跳转吗？';
+}
+el('after').onclick=()=>{renamed=true;show()};
+el('before').onclick=()=>{renamed=false;show()};
+el('no').onclick=()=>{vip=false;show()};
+el('yes').onclick=()=>{vip=true;show()};
+el('enter').onclick=()=>{
+  const f=renamed?'a()':'isVip()';
+  el('result').textContent='第一次 '+f+' 提示「'+(vip?'是vip':'不是vip')+'」　·　第二次 '+f+' '+(vip?'打开专区':'停在原页');
+};
+show();
+</script>
+</html>
